@@ -1,0 +1,234 @@
+body {
+  background: #f4f6f8;
+  padding: 20px;
+  font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+}
+
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 25px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #111;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.status-bar .left-section,
+.status-bar .icons,
+.status-bar .weather {
+  display: flex;
+  align-items: center;
+}
+
+.status-bar .left-section {
+  gap: 12px;
+}
+
+.status-bar .icons {
+  gap: 9px;
+  color: #333;
+}
+
+.status-bar .time {
+  min-width: 68px;
+  font-variant-numeric: tabular-nums;
+  color: #1976d2;
+}
+
+.status-bar .weather {
+  gap: 5px;
+  color: #1976d2;
+  font-size: 14px;
+}
+
+.status-bar .icons i:first-child {
+  color: #2e7d32;
+}
+
+.status-bar .icons i:last-child {
+  color: #f9a825;
+}
+
+.close-bar {
+  display: flex;
+  align-items: center;
+  padding: 10px 25px;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #333;
+  font-size: 20px;
+  transition: background 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #f1f3f5;
+}
+
+.news-title {
+  margin: 0;
+  padding: 25px;
+  color: #111;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.news-date {
+  padding: 0 25px 20px;
+  color: #888;
+  font-size: 14px;
+  text-align: left;
+}
+
+.news-image-container {
+  padding: 0 25px;
+}
+
+.news-image {
+  width: 100%;
+  max-height: 450px;
+  display: block;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.news-content {
+  padding: 25px;
+  color: #333;
+  font-size: 17px;
+  line-height: 1.9;
+  text-align: justify;
+}
+
+.news-content p {
+  margin-bottom: 18px;
+}
+
+.news-content h3 {
+  margin: 25px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #f0f0f0;
+  color: #1a73e8;
+  font-size: 20px;
+}
+
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  border-top: 1px solid #eee;
+  background: #fafafa;
+}
+
+.share-bar > span {
+  margin-left: 10px;
+  color: #555;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.share-btn {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 25px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.share-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.share-btn.whatsapp {
+  background: #25d366;
+}
+
+.share-btn.facebook {
+  background: #1877f2;
+}
+
+.share-btn.x {
+  background: #111;
+}
+
+.share-btn.native {
+  background: #1a73e8;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+  }
+
+  .app-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .status-bar,
+  .close-bar {
+    padding-inline: 15px;
+  }
+
+  .news-title {
+    padding: 15px;
+    font-size: 24px;
+  }
+
+  .news-date {
+    padding: 0 15px 15px;
+  }
+
+  .news-image-container {
+    padding: 0 15px;
+  }
+
+  .news-content {
+    padding: 15px;
+    font-size: 16px;
+  }
+
+  .share-bar {
+    padding: 16px 12px;
+  }
+
+  .share-bar > span {
+    width: 100%;
+    margin: 0 0 2px;
+    text-align: center;
+  }
+}

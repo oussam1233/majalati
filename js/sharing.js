@@ -144,6 +144,8 @@
 			}
 		}
 
+		let shareURL = articleURL;
+	
 		let imageFile = null;
 		function prepareImage() {
 			if (!image) return Promise.resolve(null);
@@ -183,9 +185,9 @@
 			}
 		}
 
-		const encodedURL = encodeURIComponent(articleURL);
+		const encodedURL = encodeURIComponent(shareURL);
 		const encodedTitle = encodeURIComponent(title);
-		const encodedWhatsAppText = encodeURIComponent(title + (text ? "\n" + text : "") + "\n" + articleURL);
+		const encodedWhatsAppText = encodeURIComponent(title + (text ? "\n" + text : "") + "\n" + shareURL);
 		const targets = {
 			whatsapp: "https://wa.me/?text=" + encodedWhatsAppText,
 			facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodedURL,
@@ -208,7 +210,7 @@
 					const originalLabel = link.textContent;
 					try {
 						await imagePromise;
-						const result = await share({ title: title, text: text, url: articleURL, imageFile: imageFile });
+						const result = await share({ title: title, text: text, url: shareURL, imageFile: imageFile });
 						link.textContent = result === "shared" ? "تمت المشاركة" : result === "downloaded" ? "تم تنزيل الصورة" : result === "copied" ? "تم نسخ الرابط" : "تعذرت المشاركة";
 					} catch (error) {
 						console.warn("Share cancelled or failed:", error);
@@ -224,7 +226,7 @@
 				const originalLabel = button.textContent;
 				try {
 					await imagePromise;
-					const result = await share({ title: title, text: text, url: articleURL, imageFile: imageFile });
+					const result = await share({ title: title, text: text, url: shareURL, imageFile: imageFile });
 					button.textContent = result === "shared" ? "تمت المشاركة" : result === "downloaded" ? "تم تنزيل الصورة" : result === "copied" ? "تم نسخ الرابط" : "تعذرت المشاركة";
 				} catch (error) {
 					console.warn("Share cancelled or failed:", error);
