@@ -88,7 +88,6 @@ majalati/
 ├── index.html
 ├── articles.html
 ├── news.html
-├── article.html
 │
 ├── css/
 │   └── styles.css

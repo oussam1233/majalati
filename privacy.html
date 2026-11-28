@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
+  <meta name="google-site-verification" content="KdVR58y8qa2wPHxOkaNOIpfJPZEGpKk4mzBOlDnC3z4" />
   <meta name="description" content="سياسة الخصوصية - مجَلّتكم مجلة عربية حديثة">
   <meta name="theme-color" content="#0f4c81">
   
@@ -14,6 +15,9 @@
   <title>سياسة الخصوصية | مجلّتكم</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 
@@ -153,37 +157,50 @@
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
-
       <div class="footer-brand">
-        <h3>مجَلّتكم</h3>
-        <p>صحافة عربية حديثة، تحليل دقيق، ورؤية احترافية.</p>
+        <div class="footer-brand-title">
+          <span class="footer-logo-mark" aria-hidden="true">م</span>
+          <h3>مجَلّتكم</h3>
+        </div>
+        <p>وسائل إعلام عربية حديثة، تحليل دقيق، ورؤية مهنية تواكب أحدث المنصات العالمية.</p>
+        <div class="footer-socials" aria-hidden="true">
+          <span class="footer-social-icon">✈</span>
+          <span class="footer-social-icon">▶</span>
+          <span class="footer-social-icon">◎</span>
+          <span class="footer-social-icon">f</span>
+          <span class="footer-social-icon">X</span>
+        </div>
       </div>
 
-      <div class="footer-column">
+      <div class="footer-column footer-links">
         <h4>روابط سريعة</h4>
-        <ul>
-          <li><a href="index.html">🏠 الرئيسية</a></li>
-          <li><a href="news.html">📰 الأخبار</a></li>
-          <li><a href="articles.html">📚 المقالات</a></li>
-          <li><a href="about.html">ℹ️ من نحن</a></li>
-          <li><a href="contact.html">📧 اتصل بنا</a></li>
-          <li><a href="privacy.html">🔒 الخصوصية</a></li>
-        </ul>
+        <div class="footer-links-grid">
+          <ul>
+            <li><a href="index.html"><span class="footer-link-icon home" aria-hidden="true">🏠</span><span>الرئيسية</span></a></li>
+            <li><a href="articles.html"><span class="footer-link-icon articles" aria-hidden="true">📚</span><span>المقالات</span></a></li>
+            <li><a href="contact.html"><span class="footer-link-icon contact" aria-hidden="true">📩</span><span>تواصل معنا</span></a></li>
+          </ul>
+          <ul>
+            <li><a href="news.html"><span class="footer-link-icon news" aria-hidden="true">📰</span><span>الأخبار</span></a></li>
+            <li><a href="about.html"><span class="footer-link-icon about" aria-hidden="true">ℹ️</span><span>من نحن</span></a></li>
+            <li><a href="privacy.html"><span class="footer-link-icon privacy" aria-hidden="true">🔒</span><span>الخصوصية</span></a></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="footer-column">
+      <div class="footer-column footer-newsletter">
         <h4>النشرة البريدية</h4>
-        <p>اشترك ليصلك جديد المجلة.</p>
-        <form class="newsletter-form">
-          <input type="email" placeholder="بريدك الإلكتروني" required>
-          <button type="submit">اشترك</button>
+        <p>اشترك لتصلك أحدث إصدارات المجلة ومقالات التحليل المختارة مباشرة إلى بريدك.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required>
+          <button type="submit">اشترك <span aria-hidden="true">←</span></button>
         </form>
+        <small class="footer-note">نحترم خصوصيتك — لا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.</small>
       </div>
-
     </div>
 
     <div class="footer-bottom">
-      © 2026 مجلّتكم — جميع الحقوق محفوظة
+      © 2026 <strong>مجلّتكم</strong> — جميع الحقوق محفوظة
     </div>
   </footer>
 

@@ -12,15 +12,14 @@ function escapeHTML(value) {
 
 exports.handler = async function (event) {
 	const query = event.queryStringParameters || {};
-	const isNews = query.type === "news";
 	const id = /^\d+$/.test(query.id || "") ? query.id : "";
 	if (!id) {
 		return { statusCode: 400, body: "Invalid article ID." };
 	}
 
-	const requestURL = new URL(event.rawUrl || process.env.URL || "https://heartfelt-kelpie-569825.netlify.app");
+	const requestURL = new URL(event.rawUrl || process.env.URL || "https://majaltko-m-707.netlify.app/");
 	const origin = requestURL.origin;
-	const targetPath = isNews ? "news-article.html" : "article.html";
+	const targetPath = "news-article.html";
 	const targetURL = new URL(`${targetPath}?id=${id}`, `${origin}/`).href;
 	const title = escapeHTML((query.title || "مجَلّتكم").slice(0, 300));
 	const description = escapeHTML((query.description || "").slice(0, 1000));

@@ -18,11 +18,17 @@
   <link rel="stylesheet" href="css/news-article.css">
   <meta property="og:title" content="مجَلّتكم - مجلة عربية حديثة">
   <meta property="og:description" content="مجَلّتكم - مجلة عربية حديثة تتابع السياسة والاقتصاد والتكنولوجيا والمجتمع والرياضة والعالم.">
-  <meta property="og:url" content="https://oussam1233.github.io/majalati/news-article.html">
+  <meta property="og:url" content="https://majaltko-m-707.netlify.app/news-article.html">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="https://mjalatkom-707.vercel.app/assets/images/default-share.jpg">
+  <meta property="og:image" content="https://majaltko-m-707.netlify.app/assets/images/morocco-media.jpg">
 </head>
 <body data-page="news-article">
+
+  <div id="readingProgress" class="reading-progress" role="progressbar"
+       aria-label="تقدم القراءة" aria-valuemin="0" aria-valuemax="100"
+       aria-valuenow="0" aria-valuetext="0٪">
+    <span class="reading-progress-bar"></span>
+  </div>
 
   <div class="app-container">
 
@@ -53,6 +59,7 @@
 
     <!-- 4. التاريخ -->
     <div class="news-date" id="newsDate"></div>
+    <p class="reading-time" id="readingTime"></p>
 
     <!-- 5. الصورة -->
     <div class="news-image-container">
@@ -61,6 +68,10 @@
 
     <!-- 6. النص -->
     <div class="news-content" id="newsContent"></div>
+    <div id="relatedArticles" class="related-articles" style="display:none;">
+  <h2>مقالات ذات صلة</h2>
+  <div class="related-grid" id="relatedGrid"></div>
+</div>
 
     <!-- 7. أزرار المشاركة -->
     <div class="share-bar" aria-label="مشاركة الخبر">
@@ -77,19 +88,27 @@
         <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
         <span>فيسبوك</span>
       </a>
+      <a data-share-network="tiktok" class="share-btn tiktok" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على تيك توك">
+        <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+        <span>TikTok</span>
+      </a>
       <a data-share-network="x" class="share-btn x" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على X">
         <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
         <span>X</span>
       </a>
+      <span id="shareFeedback" class="share-feedback" role="status" aria-live="polite"></span>
     </div>
 
   </div>
 
+  <button type="button" id="backToTop" class="back-to-top" aria-label="العودة إلى أعلى الصفحة" hidden>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
   <!-- تحميل البيانات والسكريبتات -->
+  <script src="data/articles.js"></script>
   <script src="data/news.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/sharing.js"></script>
-  <script src="js/news-article.js"></script>
 
 </body>
 </html>

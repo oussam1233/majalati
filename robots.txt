@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://heartfelt-kelpie-569825.netlify.app/sitemap.xml
+Sitemap: https://majaltko-m-707.netlify.app/sitemap.xml

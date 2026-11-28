@@ -6,6 +6,8 @@ window.MajalatiData.categories = [
 	{ name: "مجتمع", icon: "👥", description: "قضايا المجتمع والحياة اليومية." },
 	{ name: "رياضة", icon: "⚽", description: "آخر أخبار الرياضة والبطولات." },
 	{ name: "العالم", icon: "🌍", description: "أهم الأحداث الدولية." },
-	{ name: "ذكاء اصطناعي", icon: "🤖", description: "كل جديد في عالم الذكاء الاصطناعي." },
-	{ name: "تطبيقات", icon: "📱", description: "أفضل التطبيقات والخدمات الرقمية." }
+	{ name: "تطبيقات", icon: "📱", description: "أفضل التطبيقات والخدمات الرقمية." },
+	{ name: "صحة", icon: "🏥", description: "الصحة والرعاية وجودة الحياة." },
+	{ name: "تعليم", icon: "📚", description: "التعليم والمعرفة والتعلّم." },
+	{ name: "بيئة", icon: "🌱", description: "البيئة والمناخ والاستدامة." }
 ];
