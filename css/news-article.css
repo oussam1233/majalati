@@ -42,8 +42,7 @@ body {
 }
 
 .status-bar .time {
-  min-width: 92px;
-  white-space: nowrap;
+  min-width: 68px;
   font-variant-numeric: tabular-nums;
   color: #1976d2;
 }

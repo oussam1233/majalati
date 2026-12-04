@@ -422,8 +422,6 @@ function createHero(container) {
 ========================================================= */
 
 let currentCategory = "الكل";
-let currentArticlePage = 1;
-const articlesPerPage = 6;
 
 function getFilteredArticles() {
   if (currentCategory === "الكل") return [...articles];
@@ -446,7 +444,6 @@ function renderCategoryFilter() {
   container.querySelectorAll(".filter-chip").forEach(function(btn) {
     btn.addEventListener("click", function() {
       currentCategory = btn.dataset.category;
-      currentArticlePage = 1;
       renderCategoryFilter();
       renderArticlesPage();
     });
@@ -458,49 +455,13 @@ function renderArticlesPage() {
   if (!container) return;
 
   const filtered = getFilteredArticles();
-  const start = (currentArticlePage - 1) * articlesPerPage;
-  const pageArticles = filtered.slice(start, start + articlesPerPage);
 
-  if (!pageArticles.length) {
+  if (!filtered.length) {
     container.innerHTML = `<div class="empty-state">لا توجد مقالات في هذا القسم.</div>`;
-    renderPagination(0);
     return;
   }
 
-  container.innerHTML = pageArticles.map(function(item) { return createCard(item, "article"); }).join("");
-  renderPagination(Math.ceil(filtered.length / articlesPerPage));
-}
-
-function renderPagination(totalPages) {
-  const container = document.getElementById("pagination");
-  if (!container) return;
-  if (totalPages <= 1) { container.innerHTML = ""; return; }
-
-  let html = `
-    <button type="button" ${currentArticlePage === 1 ? "disabled" : ""} data-page="${currentArticlePage - 1}">‹</button>
-  `;
-
-  for (let i = 1; i <= totalPages; i++) {
-    html += `<button type="button" class="${i === currentArticlePage ? "active" : ""}" data-page="${i}">${i}</button>`;
-  }
-
-  html += `
-    <button type="button" ${currentArticlePage === totalPages ? "disabled" : ""} data-page="${currentArticlePage + 1}">›</button>
-  `;
-
-  container.innerHTML = html;
-
-  container.querySelectorAll("button").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      if (btn.disabled) return;
-      const page = Number(btn.dataset.page);
-      if (page >= 1 && page <= totalPages) {
-        currentArticlePage = page;
-        renderArticlesPage();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-  });
+  container.innerHTML = filtered.map(function(item) { return createCard(item, "article"); }).join("");
 }
 
 function loadCategoryFromURL() {
